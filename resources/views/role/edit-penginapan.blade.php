@@ -43,6 +43,12 @@
                         </div>
 
                         <div class="mb-3">
+                            <label class="form-label">Jumlah Kamar Tersedia</label>
+                            <input type="number" name="jumlah_kamar_total" class="form-control" min="1" value="{{ old('jumlah_kamar_total', $penginapan->jumlah_kamar_total) }}" required>
+                            <div class="form-text">Isi kapasitas kamar sebelum menerima booking baru.</div>
+                        </div>
+
+                        <div class="mb-3">
                             <label class="form-label">Fasilitas</label>
                             <textarea name="fasilitas" class="form-control" rows="3" required>{{ $penginapan->fasilitas }}</textarea>
                         </div>

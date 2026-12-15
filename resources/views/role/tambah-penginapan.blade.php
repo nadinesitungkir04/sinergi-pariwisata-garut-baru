@@ -76,6 +76,12 @@
                         </div>
 
                         <div class="mb-3">
+                            <label class="form-label">Jumlah Kamar Tersedia</label>
+                            <input type="number" name="jumlah_kamar_total" class="form-control" min="1" value="{{ old('jumlah_kamar_total', 1) }}" required>
+                            <div class="form-text">Total kamar yang bisa dipesan pada setiap malam.</div>
+                        </div>
+
+                        <div class="mb-3">
 
                             <label class="form-label">
                                 Fasilitas

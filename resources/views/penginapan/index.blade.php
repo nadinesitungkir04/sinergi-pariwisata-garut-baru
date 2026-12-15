@@ -343,6 +343,7 @@
         <p class="text-muted mb-0">
             Booking penginapan dengan mudah dan cepat langsung dari website.
         </p>
+        <a class="btn btn-success rounded-pill px-4 mt-3" href="{{ route('penginapan.rekomendasi') }}">Rekomendasi Penginapan dengan K-Means</a>
 
     </div>
 

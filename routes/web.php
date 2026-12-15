@@ -11,6 +11,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingPenginapanController;
 use App\Http\Controllers\BookingTourGuideController;
 use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\RekomendasiPenginapanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,6 +32,7 @@ Route::get('/wisatawan', function () {
 Route::get('/wisata', [WisataController::class, 'index'])->name('wisata.index');
 Route::get('/tiket', [TiketController::class, 'index'])->name('tiket.index');
 Route::get('/penginapan', [PenginapanController::class, 'index'])->name('penginapan.index');
+Route::get('/rekomendasi-penginapan', [RekomendasiPenginapanController::class, 'index'])->name('penginapan.rekomendasi');
 Route::get('/penginapan/{id}/gambar', [PenginapanController::class, 'image'])->whereNumber('id')->name('penginapan.gambar');
 Route::get('/tour-guide', [TourGuideController::class, 'index'])->name('tour-guide.index');
 
@@ -42,6 +44,7 @@ Route::get('/riwayat-pesanan', [PemesananController::class, 'riwayat'])->name('p
 
 Route::get('/booking-penginapan/pembayaran/{id}', [BookingPenginapanController::class, 'pembayaran'])->name('booking.penginapan.pembayaran');
 Route::post('/booking-penginapan/pembayaran/{id}', [BookingPenginapanController::class, 'uploadBukti'])->name('booking.penginapan.upload');
+Route::get('/booking-penginapan/periksa-ketersediaan', [BookingPenginapanController::class, 'periksa'])->name('booking.penginapan.periksa');
 Route::get('/booking-penginapan/{id}', [BookingPenginapanController::class, 'create'])->name('booking.penginapan.create');
 Route::post('/booking-penginapan', [BookingPenginapanController::class, 'store'])->name('booking.penginapan.store');
 

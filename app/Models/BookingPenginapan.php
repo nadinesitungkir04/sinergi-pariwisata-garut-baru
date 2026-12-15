@@ -16,6 +16,9 @@ class BookingPenginapan extends Model
         'jumlah_kamar',
         'total_harga',
         'status',
+        'status_pembayaran',
+        'metode_pembayaran',
+        'bukti_pembayaran',
     ];
 
     public function penginapan()

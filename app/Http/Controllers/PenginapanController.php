@@ -21,7 +21,8 @@ class PenginapanController extends Controller
     $request->validate([
         'nama_penginapan' => 'required',
         'lokasi' => 'required',
-        'harga_per_malam' => 'required',
+        'harga_per_malam' => 'required|integer|min:1',
+        'jumlah_kamar_total' => 'required|integer|min:1',
         'fasilitas' => 'required',
         'deskripsi' => 'required',
         'gambar' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
@@ -33,6 +34,7 @@ class PenginapanController extends Controller
         'nama_penginapan' => $request->nama_penginapan,
         'lokasi' => $request->lokasi,
         'harga_per_malam' => $request->harga_per_malam,
+        'jumlah_kamar_total' => $request->jumlah_kamar_total,
         'fasilitas' => $request->fasilitas,
         'deskripsi' => $request->deskripsi,
         'gambar' => '/gambar_penginapan/' . $filename,
@@ -54,6 +56,12 @@ public function update(Request $request, $id)
     $penginapan = Penginapan::findOrFail($id);
 
     $request->validate([
+        'nama_penginapan' => 'required|string|max:255',
+        'lokasi' => 'required|string|max:255',
+        'harga_per_malam' => 'required|integer|min:1',
+        'jumlah_kamar_total' => 'required|integer|min:1',
+        'fasilitas' => 'required|string',
+        'deskripsi' => 'required|string',
         'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
     ]);
 
@@ -61,6 +69,7 @@ public function update(Request $request, $id)
         'nama_penginapan' => $request->nama_penginapan,
         'lokasi' => $request->lokasi,
         'harga_per_malam' => $request->harga_per_malam,
+        'jumlah_kamar_total' => $request->jumlah_kamar_total,
         'fasilitas' => $request->fasilitas,
         'deskripsi' => $request->deskripsi,
     ];

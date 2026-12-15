@@ -13,5 +13,6 @@ class Penginapan extends Model
         'fasilitas',
         'gambar',
         'deskripsi',
+        'jumlah_kamar_total',
     ];
 }
